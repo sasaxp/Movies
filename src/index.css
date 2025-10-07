@@ -1,0 +1,369 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #030014;
+
+  --color-light-100: #cecefb;
+  --color-light-200: #a8b5db;
+
+  --color-gray-100: #9ca4ab;
+
+  --color-dark-100: #0f0d23;
+
+  --font-dm-sans: DM Sans, sans-serif;
+
+  --breakpoint-xs: 480px;
+
+  --background-image-hero-pattern: url("/hero-bg.png");
+}
+
+@layer base {
+  body {
+    font-family: "DM Sans", serif;
+    font-optical-sizing: auto;
+    background: #030014;
+  }
+
+  h1 {
+    @apply mx-auto max-w-4xl text-center text-5xl font-bold leading-tight tracking-[-1%] text-white sm:text-[64px] sm:leading-[76px];
+  }
+
+  h2 {
+    @apply text-2xl font-bold text-white sm:text-3xl;
+  }
+
+  main {
+    @apply min-h-screen relative bg-primary;
+  }
+
+  header {
+    @apply sm:mt-10 mt-5;
+  }
+
+  header img {
+    @apply w-full max-w-lg h-auto object-contain mx-auto drop-shadow-md;
+  }
+}
+
+@layer components {
+  .pattern {
+    @apply bg-hero-pattern w-screen h-screen bg-center bg-cover absolute z-0;
+  }
+
+  .wrapper {
+    @apply px-5 py-12 xs:p-10 max-w-7xl mx-auto flex flex-col relative z-10;
+  }
+
+  .trending {
+    @apply mt-20;
+
+    & ul {
+      @apply flex flex-row overflow-y-auto gap-5 -mt-10 w-full hide-scrollbar;
+    }
+
+    & ul li {
+      @apply min-w-[230px] flex flex-row items-center;
+    }
+
+    & ul li p {
+      @apply fancy-text mt-[22px] text-nowrap;
+    }
+
+    & ul li img {
+      @apply w-[127px] h-[163px] rounded-lg object-cover -ml-3.5;
+    }
+  }
+
+  .search {
+    @apply w-full bg-light-100/5 px-4 py-3 rounded-lg mt-10 max-w-3xl mx-auto;
+
+    & div {
+      @apply relative flex items-center;
+    }
+
+    & img {
+      @apply absolute left-2 h-5 w-5;
+    }
+
+    & input {
+      @apply w-full bg-transparent py-2 sm:pr-10 pl-10 text-base text-gray-200 placeholder-light-200 outline-hidden;
+    }
+  }
+
+  .all-movies {
+    @apply space-y-9;
+
+    & ul {
+      @apply grid grid-cols-1 gap-5 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4;
+    }
+  }
+
+  .movie-card {
+    @apply bg-dark-100 p-5 rounded-2xl shadow-inner shadow-light-100/10;
+
+    & img {
+      @apply rounded-lg h-auto w-full;
+    }
+
+    & h3 {
+      @apply text-white font-bold text-base line-clamp-1;
+    }
+
+    & .content {
+      @apply mt-2 flex flex-row items-center flex-wrap gap-2;
+    }
+
+    & .rating {
+      @apply flex flex-row items-center gap-1;
+    }
+
+    & .rating img {
+      @apply size-4 object-contain;
+    }
+
+    & .rating p {
+      @apply font-bold text-base text-white;
+    }
+
+    & .content span {
+      @apply text-sm text-gray-100;
+    }
+
+    & .content .lang {
+      @apply capitalize text-gray-100 font-medium text-base;
+    }
+
+    & .content .year {
+      @apply text-gray-100 font-medium text-base;
+    }
+  }
+}
+
+@utility text-gradient {
+  @apply bg-linear-to-r from-[#D6C7FF] to-[#AB8BFF] bg-clip-text text-transparent;
+}
+
+@utility fancy-text {
+  -webkit-text-stroke: 5px rgba(206, 206, 251, 0.5);
+  font-size: 190px;
+  font-family: "Bebas Neue", sans-serif;
+}
+
+@utility hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+
+
+
+
+
+
+/* Trending block layout */
+.trending { margin-top: 40px; }
+.trending-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/* row of posters; keep overflow visible so numbers aren't clipped */
+.trending-list {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+}
+
+/* each card */
+.trending-card {
+  position: relative;
+  width: 120px;
+  list-style: none;
+  text-align: center;
+  overflow: visible;         /* important so number can spill out */
+}
+
+/* big outlined rank number */
+.trending-card .rank {
+  position: absolute;
+  left: -14px;
+  top: -18px;
+  font-weight: 900;
+  font-size: 96px;
+  line-height: 0.8;
+  color: transparent;           /* hollow number */
+  -webkit-text-stroke: 4px #fff;
+  text-stroke: 4px #fff;
+  opacity: 0.95;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* poster image */
+.trending-poster {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.35);
+  position: relative;
+  z-index: 2;                   /* sits above the number outline */
+}
+
+/* small caption under poster */
+.trending-caption {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #cfcfcf;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+
+/* ===== Trending (scoped, with !important to beat globals) ===== */
+.trending-block {
+  margin-top: 40px !important;
+  position: relative !important;
+  overflow: visible !important;     /* keep numbers & header visible */
+  z-index: 0 !important;
+}
+
+.trending-title {
+  font-size: 1.6rem !important;
+  font-weight: 800 !important;
+  margin: 0 0 14px 0 !important;
+  color: #eaeaea !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.trending-row {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 0 12px 0 !important;
+  display: flex !important;
+  gap: 18px !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;    /* allow rank to overflow vertically */
+  scrollbar-width: thin !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.trending-item {
+  position: relative !important;
+  width: 120px !important;
+  flex: 0 0 120px !important;
+  text-align: center !important;
+  overflow: visible !important;      /* critical: don't clip the number */
+}
+
+.trending-rank {
+  position: absolute !important;
+  left: -16px !important;
+  top: -26px !important;
+  font-weight: 900 !important;
+  font-size: 100px !important;
+  line-height: 0.8 !important;
+  color: transparent !important;           /* hollow */
+  -webkit-text-stroke: 4px #ffffff !important;
+  text-stroke: 4px #ffffff !important;
+  opacity: .95 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+.trending-poster {
+  width: 100% !important;
+  height: 150px !important;
+  object-fit: cover !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 22px rgba(0,0,0,.35) !important;
+  position: relative !important;
+  z-index: 2 !important;                  /* above the outlined number */
+}
+
+.trending-caption {
+  margin-top: 6px !important;
+  font-size: .8rem !important;
+  color: #cfcfcf !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* In case a parent (wrapper/header) forces clipping, override it */
+.wrapper, header, main {
+  overflow: visible !important;
+}
+
+
+
+
+
+
+/* layout: wider columns + more gap so posters aren't stacked */
+.trending-row {
+  display: grid !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: 150px !important;   /* was 120px */
+  gap: 28px !important;                  /* more spacing */
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  padding: 6px 0 14px 0 !important;
+}
+
+/* each card: leave space at left for the big number */
+.trending-item {
+  position: relative !important;
+  width: 150px !important;
+  padding-left: 26px !important;         /* <= new: space for number */
+  overflow: visible !important;
+  text-align: center !important;
+}
+
+/* big outlined rank number (behind the poster but visible on the left) */
+.trending-rank {
+  position: absolute !important;
+  left: 18px !important;                    /* now aligns with the padding-left */
+  top: -7px !important;
+  font-weight: 900 !important;
+  font-size: 96px !important;            /* adjust to taste (80–110) */
+  line-height: 0.8 !important;
+  color: transparent !important;
+  -webkit-text-stroke: 4px #ffffff !important;
+  text-stroke: 4px #ffffff !important;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.6));  /* better contrast */
+  z-index: 1 !important;                 /* under the poster */
+  pointer-events: none !important;
+}
+
+/* poster stays above the number */
+.trending-poster {
+  width: 100% !important;
+  height: 160px !important;
+  object-fit: cover !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 22px rgba(0,0,0,.35) !important;
+  position: relative !important;
+  z-index: 2 !important;
+  transform: translateX(35px); /* ➜ small shift to right so numbers fully show */
+}
+
+
+
+
+
